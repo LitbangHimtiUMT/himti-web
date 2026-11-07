@@ -35,14 +35,3 @@ export const getAnggotaByYear = async (year, page = 1, perPage = 100) => {
     throw error;
   }
 };
-
-// Backwards compatibility (jangan dipakai untuk halaman publik — beban berat).
-export const getAllAnggota = async () => {
-  try {
-    const response = await apiClient.get('/anggota/public?perPage=500');
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching all anggota:", error);
-    throw error;
-  }
-};
