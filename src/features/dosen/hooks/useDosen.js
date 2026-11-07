@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getDosen } from '../api/dosenService';
+import { resolveImageUrl } from '../../../lib/utils';
 import avatarNetral from '../../../core/assets/images/avatar-netral.jpg';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const useDosen = () => {
   const [dosen, setDosen] = useState([]);
@@ -27,7 +26,7 @@ export const useDosen = () => {
           // Sembunyikan NIDN placeholder "seed_xxx" di UI.
           _hasRealNidn: item.nidn && !/^seed_/i.test(item.nidn),
           sintaId: item.sintaId || null,
-          image: item.image ? `${API_BASE_URL}${item.image}` : fallbackImage,
+          image: resolveImageUrl(item.image, fallbackImage),
           email: item.email,
           phone: item.numberPhone,
         };
