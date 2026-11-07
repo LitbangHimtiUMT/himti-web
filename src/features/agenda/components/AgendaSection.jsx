@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+import { Link } from "react-router-dom";
 import { Poppins } from "../../../components/ui/Text";
 import { TimelineItem } from "../../../components/Timeline";
 import { motion } from "framer-motion";
@@ -63,7 +64,9 @@ export default function AgendaSection({ upcomingEvents, finishedEvents }) {
               </h3>
               <motion.div variants={containerVariants} initial="hidden" animate="visible">
                 {upcomingEvents.map((event) => (
-                  <TimelineItem key={event.id} item={formatEventForTimeline(event)} />
+                  <Link key={event.id} to={`/agenda/${event.id}`} className="block">
+                    <TimelineItem item={formatEventForTimeline(event)} />
+                  </Link>
                 ))}
               </motion.div>
             </>
@@ -76,7 +79,9 @@ export default function AgendaSection({ upcomingEvents, finishedEvents }) {
               </h3>
               <motion.div variants={containerVariants} initial="hidden" animate="visible">
                 {finishedEvents.map((event) => (
-                  <TimelineItem key={event.id} item={formatEventForTimeline(event)} />
+                  <Link key={event.id} to={`/agenda/${event.id}`} className="block">
+                    <TimelineItem item={formatEventForTimeline(event)} />
+                  </Link>
                 ))}
               </motion.div>
             </>
