@@ -1,87 +1,90 @@
-# HIMTI WEBSITE REVAMP
+# Website HIMTI UMT
 
-## 📌 About Project
+Website resmi Himpunan Mahasiswa Teknik Informatika (HIMTI), Universitas
+Muhammadiyah Tangerang. Live di https://himtiumt.org.
 
-The HIMTI Website Revamp is a project to update the official HIMTI website at Universitas Muhammadiyah Tangerang, aiming to become a central hub for HIMTI information.
-The website offers various features, including event announcements, competition registration, study group information, faculty advisor data, and activity documentation.
+Isinya: profil himpunan, agenda dan acara, materi dan tutorial, pendaftaran
+lomba dan kelas, daftar dosen, struktur pengurus, sampai validasi
+e-sertifikat. Data acara, anggota, dan sertifikat diambil dari API HIMTI
+([himti-api](https://github.com/LitbangHimtiUMT/himti-api),
+`https://api.himtiumt.org`); repo ini cuma frontend.
 
-## ✨ Core Feature
+## Stack
 
-- **Event & Announcement**: Menampilkan informasi acara dan kegiatan HIMTI.
-- **Competition Registration**: Pendaftaran lomba online dengan form yang mudah digunakan.
-- **Study Group Management**: Informasi dan pendaftaran kelompok belajar.
-- **Lecturer Information**: Profil dosen pembina dan pembimbing HIMTI.
-- **Media & Documentation**: Galeri foto dan video kegiatan.
+- React 18 + Vite 5
+- Tailwind CSS 4
+- React Router 7
+- Axios buat manggil API
 
-## 🛠️ Tech Stack
+## Jalanin lokal
 
-React Vite, Javascript, Tailwind CSS
-
-## 📂 Project Structure
-
-```
-📦 web-himtiumt
-├── 📁 public
-│   └── 📁 images
-├── 📁 src
-│   ├── 📁 core
-│   │   └── 📁 assets
-│   ├── 📁 features
-│   │   ├── 📁 global
-│   │   │   └── 📁 components
-│   │   │       ├── 📁 Background
-│   │   │       └── 📁 Badges
-│   │   ├── 📁 home
-│   │   │   ├── 📁 components
-│   │   │   │   ├── 📁 alumni-section
-│   │   │   │   └── 📁 hero-section
-│   │   │   └── 📁 view
-│   │   └── 📁 layout
-│   │       ├── 📁 components
-│   │       └── 📁 view
-│   └── 📁 lib
-├── 📄 .gitignore
-├── 📄 eslint.config.js
-├── 📄 index.html
-├── 📄 package-lock.json
-├── 📄 package.json
-└── 📄 README.md
-```
-
-## 🚀 How to run?
-
-### Requirement
-
-- Node.js & npm/yarn
-
-### Step by step
-
-#### 1️⃣ Clone Repository
+Butuh Node 18 ke atas dan npm. Jangan campur dengan yarn, lockfile di repo
+ini cuma `package-lock.json`.
 
 ```bash
-git clone https://github.com/RifkiFrds/web-himtiumt
-cd web-himtiumt
-```
-
-#### 3️⃣ Setup Environment
-
-```bash
-touch .env
-# Adjust file .env with config API backend
-
-# Install dependency
+git clone https://github.com/LitbangHimtiUMT/himti-web-revamp.git
+cd himti-web-revamp
 npm install
-yarn install
-
-# Running Project
+cp .env.example .env
 npm run dev
-yarn dev
 ```
 
-## 🤝 Contributions
+Isi `.env` dulu sebelum `npm run dev`. Satu-satunya variabel yang dipakai
+saat ini:
 
-We welcome contributions from anyone! Please feel free to fork this repository, create new branches, and submit pull requests.
+```
+VITE_API_BASE_URL=https://api.himtiumt.org
+```
 
-## 📜 License
+Dev server jalan di `http://localhost:5500`.
 
-This project is licensed under the [MIT License](LICENSE).
+Perintah lain:
+
+```bash
+npm run build    # build production ke dist/
+npm run preview  # sajikan hasil build di port 5500
+npm run lint     # eslint
+```
+
+## Halaman
+
+- `/` beranda
+- `/tentang` profil dan galeri angkatan
+- `/agenda` daftar acara, `/agenda/:id` detail acara + rundown
+- `/angkatan` anggota per angkatan
+- `/materi` dan `/tutorial` materi belajar
+- `/dosen` dosen pembina dan pembimbing
+- `/pendaftaran` pendaftaran lomba dan kelas
+- `/sertifikat` validasi e-sertifikat ke API asli (status valid + PDF)
+- `/portal` penghubung ke situs HIMTI lain (CMS, LMS, dan sebagainya)
+
+## Struktur
+
+```
+src/
+  api/         axios client, base URL dari VITE_API_BASE_URL
+  components/  komponen UI dan komponen bersama
+  core/assets/ gambar dan aset statis
+  features/    satu folder per fitur (home, agenda, sertifikat, ...)
+  lib/         helper kecil
+  routes/      definisi route React Router
+```
+
+Tiap fitur di `src/features/<nama>/` umumnya berisi `components/`, `hooks/`,
+dan `view/`. Service yang manggil API tinggal di `hooks/` atau `service`
+di dalam folder fitur itu.
+
+## Deploy
+
+Deploy di Vercel dari branch `main`. Setiap merge ke `main` langsung
+ke-deploy ke production. `vercel.json` di repo ini cuma ngatur dua hal:
+security headers dan rewrite SPA ke `index.html`.
+
+## Kontribusi
+
+Baca [CONTRIBUTING.md](CONTRIBUTING.md) dulu. Intinya: branch dari `main`,
+satu pull request untuk satu perubahan, dan jangan push langsung ke `main`.
+
+## Lisensi
+
+[MIT](LICENSE).
