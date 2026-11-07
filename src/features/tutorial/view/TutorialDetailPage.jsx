@@ -37,10 +37,10 @@ export default function TutorialDetailPage() {
           <div className="lg:col-span-2">
             <div className="aspect-w-16 aspect-h-10 w-full overflow-hidden rounded-xl shadow-lg">
               <iframe
-                src={`https://www.youtube.com/embed/${tutorial.youtubeId}`}
+                src={`https://www.youtube-nocookie.com/embed/${tutorial.youtubeId}`}
                 title={tutorial.title}
                 frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
                 className="w-full h-100"
               ></iframe>
