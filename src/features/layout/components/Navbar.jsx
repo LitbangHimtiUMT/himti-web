@@ -12,7 +12,6 @@ const navLinks = [
   { name: "Home", to: "/" },
   { name: "Tentang", to: "/tentang" },
   { name: "Anggota", to: "/angkatan" },
-  // { name: "Artikel", to: "/artikel" },
 ];
 
 const kegiatanSubMenu = [
