@@ -4,12 +4,18 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { MoveUpRight as ArrowIcon } from "lucide-react";
 import { Poppins } from "../../../../components/ui/Text";
 import { Link } from "react-router-dom";
+import himti22 from "../../../../core/assets/images/bootcamp/himti-bootcamp22.jpg";
 import himti23 from "../../../../core/assets/images/bootcamp/himti-bootcamp23.jpg";
 import himti24 from "../../../../core/assets/images/bootcamp/himti-bootcamp24.jpg";
 import himti25 from "../../../../core/assets/images/bootcamp/himti-bootcamp25.jpg";
 
 // Updated data to be more relevant
 const visualData = [
+  {
+    key: 2,
+    url: himti22,
+    label: "Galeri Angkatan 2022",
+  },
   {
     key: 3,
     url: himti23,
