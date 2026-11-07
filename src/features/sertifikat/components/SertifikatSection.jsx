@@ -23,6 +23,13 @@ const SertifikatSection = () => {
           Kamu dapat cek validitas e-Sertifikat dengan memasukan nomor e-sertifikat.
         </Poppins>
 
+        <div className="mt-6 max-w-lg mx-auto rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-left">
+          <p className="text-sm font-semibold text-amber-800">Halaman Demo</p>
+          <p className="mt-1 text-sm text-amber-700">
+            Pengecekan di halaman ini memakai data contoh, bukan database sertifikat resmi HIMTI UMT. Hasilnya bukan verifikasi resmi.
+          </p>
+        </div>
+
         {/* --- FORM  --- */}
         <form onSubmit={handleValidation} className="mt-10 max-w-lg mx-auto flex flex-col items-center gap-4">
           <Input 
@@ -58,8 +65,8 @@ const SertifikatSection = () => {
                 <div className="flex items-center gap-4">
                   <CheckCircle className="text-green-500" size={40} />
                   <div>
-                    <h2 className="font-bold text-xl text-green-800">Sertifikat Valid & Terverifikasi</h2>
-                    <p className="text-gray-600">Sertifikat ini diakui secara resmi oleh HIMTI UMT.</p>
+                    <h2 className="font-bold text-xl text-green-800">Data Contoh Ditemukan</h2>
+                    <p className="text-gray-600">Ini hanya data contoh untuk demo, bukan verifikasi resmi.</p>
                   </div>
                 </div>
                 <div className="mt-4 border-t border-green-200 pt-4 space-y-2">
@@ -74,8 +81,8 @@ const SertifikatSection = () => {
                 <div className="flex items-center gap-4">
                   <XCircle className="text-red-500" size={40} />
                   <div>
-                    <h2 className="font-bold text-xl text-red-800">Sertifikat Tidak Ditemukan</h2>
-                    <p className="text-gray-600">Nomor sertifikat yang Anda masukkan tidak terdaftar di sistem kami.</p>
+                    <h2 className="font-bold text-xl text-red-800">Tidak Ada di Data Contoh</h2>
+                    <p className="text-gray-600">Nomor sertifikat yang Anda masukkan tidak ada di data contoh demo ini.</p>
                   </div>
                 </div>
               </div>

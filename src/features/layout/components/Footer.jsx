@@ -128,12 +128,6 @@ export default function ModernFooter() {
               >
                 Portal
               </Link>
-              <Link
-                to="/sertifikat"
-                className="block text-gray-100 hover:text-white"
-              >
-                Sertifikat
-              </Link>
                  <Link
                 to="/pendaftaran"
                 className="block text-gray-100 hover:text-white"

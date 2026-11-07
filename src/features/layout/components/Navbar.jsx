@@ -23,7 +23,6 @@ const kegiatanSubMenu = [
 
 const layananSubMenu = [
   { name: "Dosen", to: "/dosen" },
-  { name: "Sertifikat", to: "/sertifikat" },
 ];
 
 // eslint-disable-next-line react/prop-types
