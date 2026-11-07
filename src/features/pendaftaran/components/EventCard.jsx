@@ -3,6 +3,7 @@ import React from "react";
 import { Poppins } from "../../../components/ui/Text";
 import { Button } from "../../../components/ui/Button";
 import { ArrowRight, Calendar, Users, MonitorPlay, Sparkles } from "lucide-react";
+import { resolveImageUrl } from "../../../lib/utils";
 
 const EventCard = ({ event, onDaftarClick }) => {
   const getCategoryIcon = (category) => {
@@ -21,6 +22,7 @@ const EventCard = ({ event, onDaftarClick }) => {
   };
 
   const isOpen = event.status === "Dibuka";
+  const imageSrc = resolveImageUrl(event.image, '/images/himti-logo.png');
 
   const getStatusStyles = () => {
     switch (event.status) {
@@ -46,12 +48,14 @@ const EventCard = ({ event, onDaftarClick }) => {
         {/* Modern Minimalist Glass Overlay on Hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500 z-10" />
         
-        <img 
-          src={event.image} 
-          alt={event.title}
-          className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-          loading="lazy"
-        />
+        {imageSrc && (
+          <img
+            src={imageSrc}
+            alt={event.title}
+            className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+            loading="lazy"
+          />
+        )}
         
         {/* Floating Category Pill Inside Image */}
         <div className="absolute top-4 left-4 z-20 flex items-center gap-1.5 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm border border-white/40">
