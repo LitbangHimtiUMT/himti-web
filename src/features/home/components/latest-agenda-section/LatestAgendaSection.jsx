@@ -53,7 +53,7 @@ const LatestAgendaSection = () => {
         >
           {/* Spotlight Card */}
           <Link
-            to="/agenda"
+            to={`/agenda/${spotlightEvent.id}`}
             className={`group block rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 ${
               latestEvents.length === 1 ? "min-h-[320px]" : ""
             }`}
@@ -80,7 +80,7 @@ const LatestAgendaSection = () => {
           {otherEvents.length > 0 && (
           <div className="space-y-8">
             {otherEvents.map(event => (
-              <Link to="/agenda" key={event.id} className="group flex gap-4 items-center bg-white p-4 rounded-xl shadow hover:shadow-lg transition-shadow duration-300">
+              <Link to={`/agenda/${event.id}`} key={event.id} className="group flex gap-4 items-center bg-white p-4 rounded-xl shadow hover:shadow-lg transition-shadow duration-300">
                 <img src={event.image} alt={event.name} className="w-24 h-24 object-cover rounded-md" />
                 <div className="flex-grow">
                   <div className="flex items-center gap-2 text-sm text-gray-500">
