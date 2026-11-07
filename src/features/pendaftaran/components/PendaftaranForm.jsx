@@ -34,8 +34,12 @@ const PendaftaranForm = ({
   });
 
   const [imagePreview, setImagePreview] = useState(null);
+  const [fileError, setFileError] = useState('');
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef(null);
+
+  const MAX_FILE_SIZE = 5 * 1024 * 1024;
+  const ALLOWED_FILE_TYPES = ['image/png', 'image/jpeg'];
 
   useEffect(() => {
     return () => {
@@ -48,10 +52,28 @@ const PendaftaranForm = ({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const clearSelectedFile = () => {
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImagePreview(null);
+    setFormData((prev) => ({ ...prev, image: null }));
+    if (fileInputRef.current) fileInputRef.current.value = null;
+  };
+
   const handleFileChange = (e) => {
     const files = e.target.files || e.dataTransfer.files;
     if (files && files.length > 0) {
       const file = files[0];
+      if (!ALLOWED_FILE_TYPES.includes(file.type)) {
+        setFileError('Format file tidak didukung. Gunakan PNG atau JPG.');
+        clearSelectedFile();
+        return;
+      }
+      if (file.size > MAX_FILE_SIZE) {
+        setFileError('Ukuran file maksimal 5MB.');
+        clearSelectedFile();
+        return;
+      }
+      setFileError('');
       setFormData((prev) => ({ ...prev, image: file }));
       if (imagePreview) URL.revokeObjectURL(imagePreview);
       setImagePreview(URL.createObjectURL(file));
@@ -61,6 +83,7 @@ const PendaftaranForm = ({
   const handleRemoveImage = (e) => {
     e.preventDefault();
     setImagePreview(null);
+    setFileError('');
     setFormData((prev) => ({ ...prev, image: null }));
     if (fileInputRef.current) fileInputRef.current.value = null;
   };
@@ -106,6 +129,7 @@ const PendaftaranForm = ({
     setCustomProdi('');
     setParticipantCategory('MAHASISWA');
     setImagePreview(null);
+    setFileError('');
     setFormStatus({ type: '', message: '', link: '' });
     onClose();
   };
@@ -463,6 +487,12 @@ const PendaftaranForm = ({
                               ref={fileInputRef}
                             />
                           </label>
+                        )}
+                        {fileError && (
+                          <p className="mt-2 text-sm text-red-600 font-medium flex items-center gap-1.5">
+                            <AlertTriangle size={15} className="flex-shrink-0" />
+                            {fileError}
+                          </p>
                         )}
                       </div>
                     )}
