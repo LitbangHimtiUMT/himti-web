@@ -1,7 +1,7 @@
 import { Poppins } from '../../../components/ui/Text';
 import { Input } from '../../../components/ui/Input';
 import { Button } from '../../../components/ui/Button';
-import { Search, XCircle, CheckCircle } from 'lucide-react';
+import { Search, XCircle, CheckCircle, Download, AlertTriangle } from 'lucide-react';
 import { useSertifikat } from '../hooks/useSertifikat';
 
 const SertifikatSection = () => {
@@ -22,13 +22,6 @@ const SertifikatSection = () => {
         <Poppins className="mt-4 max-w-5xl mx-auto text-lg text-gray-600">
           Kamu dapat cek validitas e-Sertifikat dengan memasukan nomor e-sertifikat.
         </Poppins>
-
-        <div className="mt-6 max-w-lg mx-auto rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-left">
-          <p className="text-sm font-semibold text-amber-800">Halaman Demo</p>
-          <p className="mt-1 text-sm text-amber-700">
-            Pengecekan di halaman ini memakai data contoh, bukan database sertifikat resmi HIMTI UMT. Hasilnya bukan verifikasi resmi.
-          </p>
-        </div>
 
         {/* --- FORM  --- */}
         <form onSubmit={handleValidation} className="mt-10 max-w-lg mx-auto flex flex-col items-center gap-4">
@@ -65,15 +58,34 @@ const SertifikatSection = () => {
                 <div className="flex items-center gap-4">
                   <CheckCircle className="text-green-500" size={40} />
                   <div>
-                    <h2 className="font-bold text-xl text-green-800">Data Contoh Ditemukan</h2>
-                    <p className="text-gray-600">Ini hanya data contoh untuk demo, bukan verifikasi resmi.</p>
+                    <h2 className="font-bold text-xl text-green-800">Sertifikat Valid</h2>
+                    <p className="text-gray-600">Nomor sertifikat ini terdaftar dan valid.</p>
                   </div>
                 </div>
-                <div className="mt-4 border-t border-green-200 pt-4 space-y-2">
-                  <p><strong>Nomor:</strong> {result.data.id}</p>
-                  <p><strong>Atas Nama:</strong> {result.data.name}</p>
-                  <p><strong>Acara:</strong> {result.data.event}</p>
-                  <p><strong>Tanggal:</strong> {result.data.date}</p>
+                <iframe
+                  src={result.pdfUrl}
+                  title="e-Sertifikat"
+                  className="mt-4 h-[600px] w-full rounded-lg border border-green-200 bg-white"
+                />
+                <div className="mt-4 flex justify-center">
+                  <a
+                    href={result.pdfUrl}
+                    download={result.filename}
+                    className="inline-flex items-center gap-2 rounded-full bg-blue-800 px-6 py-3 font-semibold text-white hover:bg-blue-900"
+                  >
+                    <Download size={18} />
+                    Unduh Sertifikat (PDF)
+                  </a>
+                </div>
+              </div>
+            ) : result.error ? (
+              <div className="p-6 bg-amber-50 border-2 border-amber-200 rounded-lg animate-fade-in-up">
+                <div className="flex items-center gap-4">
+                  <AlertTriangle className="text-amber-500" size={40} />
+                  <div>
+                    <h2 className="font-bold text-xl text-amber-800">Terjadi Gangguan</h2>
+                    <p className="text-gray-600">Tidak dapat memeriksa saat ini, coba lagi sebentar lagi.</p>
+                  </div>
                 </div>
               </div>
             ) : (
@@ -81,8 +93,8 @@ const SertifikatSection = () => {
                 <div className="flex items-center gap-4">
                   <XCircle className="text-red-500" size={40} />
                   <div>
-                    <h2 className="font-bold text-xl text-red-800">Tidak Ada di Data Contoh</h2>
-                    <p className="text-gray-600">Nomor sertifikat yang Anda masukkan tidak ada di data contoh demo ini.</p>
+                    <h2 className="font-bold text-xl text-red-800">Sertifikat Tidak Ditemukan</h2>
+                    <p className="text-gray-600">Nomor sertifikat yang Anda masukkan tidak terdaftar di database HIMTI UMT.</p>
                   </div>
                 </div>
               </div>
