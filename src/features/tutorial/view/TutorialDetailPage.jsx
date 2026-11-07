@@ -55,15 +55,6 @@ export default function TutorialDetailPage() {
             <Poppins className="mt-4 text-gray-600 leading-relaxed">
               {tutorial.longDescription}
             </Poppins>
-
-            <div className="mt-8 pt-6 border-t">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                Materi Tambahan
-              </h3>
-              <a href={tutorial.downloadUrl} download>
-                <Shimmer>Download Materi (.ppt)</Shimmer>
-              </a>
-            </div>
           </div>
         </div>
       </div>
