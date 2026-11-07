@@ -48,7 +48,7 @@ export const StrukturalCard = ({ member, className }) => {
           {/* Instagram */}
           {member.socials?.instagram ? (
             <a
-              href={`https://instagram.com/${member.socials.instagram}`}
+              href={`https://instagram.com/${encodeURIComponent(member.socials.instagram)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-pink-400"
@@ -65,7 +65,7 @@ export const StrukturalCard = ({ member, className }) => {
           {/* LinkedIn */}
           {member.socials?.linkedin ? (
             <a
-              href={`https://www.linkedin.com/in/${member.socials.linkedin}`}
+              href={`https://www.linkedin.com/in/${encodeURIComponent(member.socials.linkedin)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-blue-400"

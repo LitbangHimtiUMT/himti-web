@@ -35,7 +35,7 @@ const cleanNameForSinta = (name) => {
 // URL SINTA: pakai sintaId kalau ada, else fallback ke search by name.
 const getSintaUrl = (item) => {
   if (item.sintaId) {
-    return `https://sinta.kemdiktisaintek.go.id/authors/profile/${item.sintaId}`;
+    return `https://sinta.kemdiktisaintek.go.id/authors/profile/${encodeURIComponent(item.sintaId)}`;
   }
   const q = encodeURIComponent(cleanNameForSinta(item.name));
   return `https://sinta.kemdiktisaintek.go.id/authors?q=${q}`;

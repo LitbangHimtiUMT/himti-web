@@ -5,6 +5,12 @@ import {
 } from '../api/pendaftaranService';
 import { WHATSAPP_GROUPS } from '../constants/whatsappGroups';
 
+// Tautan dari API cuma dipakai kalau mengarah ke undangan grup WhatsApp.
+const isWhatsAppGroupLink = (link) =>
+  typeof link === 'string' &&
+  (link.startsWith('https://wa.me/') ||
+    link.startsWith('https://chat.whatsapp.com/'));
+
 export const usePendaftaran = () => {
   const [registrationTypes, setRegistrationTypes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -91,14 +97,11 @@ export const usePendaftaran = () => {
       return;
     }
 
-    console.log('Payload API KELAR');
-    for (let [key, value] of payload.entries()) {
-      console.log(`  ${key}:`, value);
-    }
-
     try {
       const response = await createEventRegistration(payload); 
-      let successLink = response.data?.link;
+      let successLink = isWhatsAppGroupLink(response.data?.link)
+        ? response.data.link
+        : '';
 
       if (formData.programBidang && WHATSAPP_GROUPS[formData.programBidang]) {
         successLink = WHATSAPP_GROUPS[formData.programBidang];
@@ -110,7 +113,6 @@ export const usePendaftaran = () => {
         link: successLink || '',
       });
     } catch (err) {
-      console.error('Error response:', err.response?.data);
       const errorMessage =
         err.response?.data?.message || 'Gagal mendaftar. Silakan coba lagi.';
       setFormStatus({ type: 'error', message: errorMessage, link: '' });
