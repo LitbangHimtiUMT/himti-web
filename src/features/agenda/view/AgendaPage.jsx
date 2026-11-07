@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAgenda } from '../hooks/useAgenda'; 
 import AgendaSection from '../components/AgendaSection';
 import LoadingStatus from '../../../components/LoadingStatus'; 

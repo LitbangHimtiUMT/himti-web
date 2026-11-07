@@ -44,7 +44,7 @@ export const useAngkatan = () => {
         if (cancelled) return;
         setAngkatanTabs(tabs);
         if (tabs.length > 0) setActiveTab(tabs[0]);
-      } catch (err) {
+      } catch {
         if (!cancelled) setError('Gagal memuat daftar angkatan.');
       } finally {
         if (!cancelled) setLoading(false);
@@ -90,7 +90,7 @@ export const useAngkatan = () => {
 
         if (cancelled) return;
         setAnggotaCache((prev) => ({ ...prev, [year]: formatted }));
-      } catch (err) {
+      } catch {
         if (!cancelled) {
           // Simpan array kosong ke cache agar tidak retry terus-menerus.
           setAnggotaCache((prev) => ({ ...prev, [year]: [] }));

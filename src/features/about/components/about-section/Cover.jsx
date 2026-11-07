@@ -197,7 +197,7 @@ export const Beam = ({
   );
 };
 
-export const CircleIcon = ({ className, delay }) => {
+export const CircleIcon = ({ className }) => {
   return (
     <div
       className={cn(

@@ -40,7 +40,7 @@ export const usePendaftaran = () => {
         eventId: item.eventId,
       }));
       setRegistrationTypes(formattedData);
-    } catch (err) {
+    } catch {
       setError('Gagal memuat daftar pendaftaran.');
     } finally {
       setLoading(false);

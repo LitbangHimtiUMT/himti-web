@@ -1,12 +1,10 @@
 import Lottie from "lottie-react";
 import { Poppins } from "../ui/Text";
-import PropTypes from "prop-types";
 
 export const StatusDisplay = ({
   animationData,
   title,
   message,
-  showCta = false,
 }) => {
   return (
     <div className="flex flex-col items-center justify-center h-full text-center px-4">

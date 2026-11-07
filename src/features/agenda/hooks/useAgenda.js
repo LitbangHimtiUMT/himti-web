@@ -12,7 +12,7 @@ export const useAgenda = () => {
     try {
       const result = await getAcara();
       setAcara(result.data);
-    } catch (err) {
+    } catch {
       setError('Gagal memuat agenda kegiatan.');
     } finally {
       setLoading(false);

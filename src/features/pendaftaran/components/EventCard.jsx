@@ -1,5 +1,4 @@
 /* eslint-disable react/prop-types */
-import React from "react";
 import { Poppins } from "../../../components/ui/Text";
 import { Button } from "../../../components/ui/Button";
 import { ArrowRight, Calendar, Users, MonitorPlay, Sparkles } from "lucide-react";

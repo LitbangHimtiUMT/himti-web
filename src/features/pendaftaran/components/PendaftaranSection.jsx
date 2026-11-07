@@ -1,4 +1,3 @@
-import React from "react";
 import { Poppins } from "../../../components/ui/Text";
 import EventCard from "./EventCard";
 import EventCardSkeleton from "./EventCardSkeleton";

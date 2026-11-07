@@ -22,7 +22,7 @@ export default function PrestasiSection() {
           src: item.image, 
         }));
         setPrestasiItems(formattedData);
-      } catch (err) {
+      } catch {
         setError("Gagal memuat jejak prestasi kami.");
       } finally {
         setLoading(false);
