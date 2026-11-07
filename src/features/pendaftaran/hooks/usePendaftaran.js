@@ -5,6 +5,12 @@ import {
 } from '../api/pendaftaranService';
 import { WHATSAPP_GROUPS } from '../constants/whatsappGroups';
 
+// Tautan dari API cuma dipakai kalau mengarah ke undangan grup WhatsApp.
+const isWhatsAppGroupLink = (link) =>
+  typeof link === 'string' &&
+  (link.startsWith('https://wa.me/') ||
+    link.startsWith('https://chat.whatsapp.com/'));
+
 export const usePendaftaran = () => {
   const [registrationTypes, setRegistrationTypes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -93,7 +99,9 @@ export const usePendaftaran = () => {
 
     try {
       const response = await createEventRegistration(payload); 
-      let successLink = response.data?.link;
+      let successLink = isWhatsAppGroupLink(response.data?.link)
+        ? response.data.link
+        : '';
 
       if (formData.programBidang && WHATSAPP_GROUPS[formData.programBidang]) {
         successLink = WHATSAPP_GROUPS[formData.programBidang];
