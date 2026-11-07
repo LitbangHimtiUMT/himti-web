@@ -2,7 +2,7 @@ import { useAgenda } from '../hooks/useAgenda';
 import AgendaSection from '../components/AgendaSection';
 import LoadingStatus from '../../../components/LoadingStatus'; 
 import ErrorStatus from '../../../components/ErrorStatus';
-import { StatusError } from '../../../components/StatusDisplay';
+import { StatusError } from '../../../components/StatusError';
 
 const AgendaPage = () => {
   // Panggil state dan fungsi

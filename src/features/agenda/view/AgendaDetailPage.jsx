@@ -2,20 +2,10 @@ import { useParams, Link } from 'react-router-dom';
 import { useAgendaDetail } from '../hooks/useAgendaDetail';
 import LoadingStatus from '../../../components/LoadingStatus';
 import ErrorStatus from '../../../components/ErrorStatus';
-import { StatusError } from '../../../components/StatusDisplay';
+import { StatusError } from '../../../components/StatusError';
 import { Poppins } from "../../../components/ui/Text";
-import { cn, resolveImageUrl } from "../../../lib/utils";
+import { cn, resolveImageUrl, formatDateLong, formatTimeWib } from "../../../lib/utils";
 import { Clock } from "lucide-react";
-
-const formatDate = (isoString) => {
-  if (!isoString) return '';
-  return new Date(isoString).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-};
-
-const formatTime = (isoString) => {
-  if (!isoString) return '';
-  return new Date(isoString).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-};
 
 const AgendaDetailPage = () => {
   const { id } = useParams();
@@ -98,7 +88,7 @@ const AgendaDetailPage = () => {
         <div className="mt-4 flex items-center gap-3 text-gray-700">
           <Clock size={18} className="text-yellow-500" />
           <p className="text-sm font-medium">
-            {formatDate(acara.startTime)}, {formatTime(acara.startTime)} - {formatTime(acara.endTime)}
+            {formatDateLong(acara.startTime)}, {formatTimeWib(acara.startTime)} - {formatTimeWib(acara.endTime)}
           </p>
         </div>
 
@@ -132,7 +122,7 @@ const AgendaDetailPage = () => {
                   )}
                   <div className="flex-grow">
                     <p className="text-sm font-semibold text-yellow-600">
-                      {formatTime(item.startTime)} - {formatTime(item.endTime)}
+                      {formatTimeWib(item.startTime)} - {formatTimeWib(item.endTime)}
                     </p>
                     <h3 className="mt-1 text-xl font-bold text-gray-900">{item.name}</h3>
                     {item.description && (
