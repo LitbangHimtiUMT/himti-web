@@ -91,11 +91,6 @@ export const usePendaftaran = () => {
       return;
     }
 
-    console.log('Payload API KELAR');
-    for (let [key, value] of payload.entries()) {
-      console.log(`  ${key}:`, value);
-    }
-
     try {
       const response = await createEventRegistration(payload); 
       let successLink = response.data?.link;
@@ -110,7 +105,6 @@ export const usePendaftaran = () => {
         link: successLink || '',
       });
     } catch (err) {
-      console.error('Error response:', err.response?.data);
       const errorMessage =
         err.response?.data?.message || 'Gagal mendaftar. Silakan coba lagi.';
       setFormStatus({ type: 'error', message: errorMessage, link: '' });

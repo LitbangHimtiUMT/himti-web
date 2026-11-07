@@ -20,8 +20,6 @@ export default function TutorialPage() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    // Aksi submit
-    console.log("Searching for:", searchTerm);
   };
 
   return (
