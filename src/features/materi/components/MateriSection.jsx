@@ -1,6 +1,10 @@
 import { Button } from "../../../components/ui/Button";
 import { BookOpen } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import webPhoto from "../../../core/assets/images/web.jpg";
+import mobilePhoto from "../../../core/assets/images/mobile.jpg";
+import uiuxPhoto from "../../../core/assets/images/uiux.jpg";
+import cyberPhoto from "../../../core/assets/images/cyber.jpg";
 
 function SharingSection() {
   const courses = [
@@ -10,7 +14,7 @@ function SharingSection() {
       duration: "4 Minggu",
       level: "Beginner",
       images: [
-        "/images/program/web.jpg",
+        webPhoto,
         "/images/program/web2.jpg",
         "/images/program/web3.jpg",
       ],
@@ -48,7 +52,7 @@ function SharingSection() {
       duration: "6 Minggu",
       level: "Intermediate",
       images: [
-        "/images/program/mobile.jpg",
+        mobilePhoto,
         "/images/program/mobile2.jpg",
         "/images/program/mobile3.jpg",
       ],
@@ -86,7 +90,7 @@ function SharingSection() {
       duration: "3 Minggu",
       level: "Beginner",
       images: [
-        "/images/program/uiux.jpg",
+        uiuxPhoto,
         "/images/program/uiux2.jpg",
         "/images/program/uiux3.jpg",
       ],
@@ -124,7 +128,7 @@ function SharingSection() {
       duration: "5 Minggu",
       level: "Intermediate",
       images: [
-        "/images/program/cyber.jpg",
+        cyberPhoto,
         "/images/program/cyber2.jpg",
         "/images/program/cyber3.jpg",
       ],

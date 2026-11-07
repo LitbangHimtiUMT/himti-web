@@ -4,6 +4,7 @@ import { Poppins } from "../../../components/ui/Text";
 import { Button } from "../../../components/ui/Button";
 import { ArrowRight, Calendar, Users, MonitorPlay, Sparkles } from "lucide-react";
 import { resolveImageUrl } from "../../../lib/utils";
+import himtiLogo from "../../../core/assets/images/himti-logo.png";
 
 const EventCard = ({ event, onDaftarClick }) => {
   const getCategoryIcon = (category) => {
@@ -22,7 +23,7 @@ const EventCard = ({ event, onDaftarClick }) => {
   };
 
   const isOpen = event.status === "Dibuka";
-  const imageSrc = resolveImageUrl(event.image, '/images/himti-logo.png');
+  const imageSrc = resolveImageUrl(event.image, himtiLogo);
 
   const getStatusStyles = () => {
     switch (event.status) {

@@ -1,4 +1,4 @@
-import logoHimti from "/images/himti-logo.png";
+import logoHimti from "../../../../core/assets/images/himti-logo.png";
 import { Poppins } from "../../../../components/ui/Text";
 import { ScrollingBanner } from "./ScrollingBanner";
 import {
