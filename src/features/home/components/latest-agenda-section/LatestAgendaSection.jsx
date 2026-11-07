@@ -4,6 +4,7 @@ import { Poppins } from '../../../../components/ui/Text';
 import { Button } from '../../../../components/ui/Button';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar } from 'lucide-react';
+import { resolveImageUrl } from '../../../../lib/utils';
 
 const formatDate = (isoString) => {
   if (!isoString) return '';
@@ -18,6 +19,7 @@ const LatestAgendaSection = () => {
   const latestEvents = upcomingEvents.slice(0, 3);
   const spotlightEvent = latestEvents[0];
   const otherEvents = latestEvents.slice(1);
+  const spotlightImage = spotlightEvent ? resolveImageUrl(spotlightEvent.image) : null;
 
   if (loading) {
     return <div className="py-20"><LoadingStatus message="Memuat Agenda..." /></div>;
@@ -59,7 +61,9 @@ const LatestAgendaSection = () => {
             }`}
           >
             <div className="relative h-full">
-              <img src={spotlightEvent.image} alt={spotlightEvent.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy"/>
+              {spotlightImage && (
+                <img src={spotlightImage} alt={spotlightEvent.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy"/>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent"></div>
               <div className="relative h-full flex flex-col justify-end p-6 text-white">
                 <div className="flex items-center gap-2 text-sm bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full w-fit">
@@ -79,9 +83,13 @@ const LatestAgendaSection = () => {
               supaya grid 1-kegiatan benar-benar cuma 1 kartu di tengah. */}
           {otherEvents.length > 0 && (
           <div className="space-y-8">
-            {otherEvents.map(event => (
+            {otherEvents.map(event => {
+              const imageSrc = resolveImageUrl(event.image);
+              return (
               <Link to={`/agenda/${event.id}`} key={event.id} className="group flex gap-4 items-center bg-white p-4 rounded-xl shadow hover:shadow-lg transition-shadow duration-300">
-                <img src={event.image} alt={event.name} className="w-24 h-24 object-cover rounded-md" />
+                {imageSrc && (
+                  <img src={imageSrc} alt={event.name} className="w-24 h-24 object-cover rounded-md" />
+                )}
                 <div className="flex-grow">
                   <div className="flex items-center gap-2 text-sm text-gray-500">
                     <Calendar size={14} />
@@ -91,7 +99,8 @@ const LatestAgendaSection = () => {
                 </div>
                 <ArrowRight className="text-gray-400 group-hover:text-blue-500 transition-colors duration-300" />
               </Link>
-            ))}
+              );
+            })}
           </div>
           )}
         </div>

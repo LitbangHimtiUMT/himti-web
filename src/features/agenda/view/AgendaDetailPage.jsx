@@ -4,13 +4,8 @@ import LoadingStatus from '../../../components/LoadingStatus';
 import ErrorStatus from '../../../components/ErrorStatus';
 import { StatusError } from '../../../components/StatusDisplay';
 import { Poppins } from "../../../components/ui/Text";
-import { cn } from "../../../lib/utils";
+import { cn, resolveImageUrl } from "../../../lib/utils";
 import { Clock } from "lucide-react";
-
-// Gambar sub-acara baru jadi URL lengkap setelah API PR #8.
-// Sampai deploy itu naik ke production, API masih bisa mengembalikan
-// nama file mentah — jadi <img> hanya dirender kalau nilainya URL.
-const isImageUrl = (value) => typeof value === "string" && value.startsWith("http");
 
 const formatDate = (isoString) => {
   if (!isoString) return '';
@@ -54,6 +49,8 @@ const AgendaDetailPage = () => {
       : (new Date() < new Date(acara.startTime) ? 'Pendaftaran Belum Dimulai' : 'Ditutup'),
   ];
 
+  const acaraImage = resolveImageUrl(acara.image);
+
   return (
     <section className="bg-white py-20">
       <div className="max-w-4xl mx-auto px-4">
@@ -67,9 +64,9 @@ const AgendaDetailPage = () => {
         </div>
 
         {/* Hero acara */}
-        {isImageUrl(acara.image) && (
+        {acaraImage && (
           <img
-            src={acara.image}
+            src={acaraImage}
             alt={acara.name}
             className="w-full max-h-96 object-cover rounded-xl shadow-lg"
             loading="lazy"
@@ -121,11 +118,13 @@ const AgendaDetailPage = () => {
             <p className="text-gray-500">Belum ada rundown untuk acara ini.</p>
           ) : (
             <div className="space-y-6">
-              {rundown.map((item) => (
+              {rundown.map((item) => {
+                const imageSrc = resolveImageUrl(item.image);
+                return (
                 <article key={item.id} className="flex flex-col sm:flex-row gap-4 bg-white rounded-xl shadow p-4 sm:p-6">
-                  {isImageUrl(item.image) && (
+                  {imageSrc && (
                     <img
-                      src={item.image}
+                      src={imageSrc}
                       alt={item.name}
                       className="w-full sm:w-40 h-40 sm:h-28 object-cover rounded-lg flex-shrink-0"
                       loading="lazy"
@@ -141,7 +140,8 @@ const AgendaDetailPage = () => {
                     )}
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

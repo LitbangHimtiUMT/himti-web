@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { Poppins } from "../../../components/ui/Text";
 import { TimelineItem } from "../../../components/Timeline";
+import { resolveImageUrl } from "../../../lib/utils";
 import { motion } from "framer-motion";
 
 // Helper function untuk mengubah data API menjadi format yang dibutuhkan TimelineItem
@@ -26,7 +27,7 @@ const descriptionText = event.description
         : (new Date() < startTime ? 'Pendaftaran Belum Dimulai' : 'Ditutup')
     ],
     status: new Date(event.endTime) > new Date() ? 'upcoming' : 'finished',
-    image: event.image, // Menambahkan properti image
+    image: resolveImageUrl(event.image), // Menambahkan properti image
   };
 };
 

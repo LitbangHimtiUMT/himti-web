@@ -24,7 +24,7 @@ export const usePendaftaran = () => {
         id: item.id,
         title: item.name,
         category: item.type,
-        image: item.image || `/images/himti-logo.png`,
+        image: item.image || null,
         link: item.link,
         description:
           item.description ||

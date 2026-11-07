@@ -31,14 +31,16 @@ export const TimelineItem = ({ item }) => {
         <div className="flex flex-col md:flex-row overflow-hidden rounded-lg bg-white shadow-lg transition-shadow duration-300 hover:shadow-xl">
           
           {/* Wadah Gambar */}
-          <div className="md:w-1/3 flex-shrink-0">
-            <img
-              src={item.image}
-              alt={item.title}
-              className="aspect-[4/5] w-full object-cover md:max-h-96"
-              loading="lazy"
-            />
-          </div>
+          {item.image && (
+            <div className="md:w-1/3 flex-shrink-0">
+              <img
+                src={item.image}
+                alt={item.title}
+                className="aspect-[4/5] w-full object-cover md:max-h-96"
+                loading="lazy"
+              />
+            </div>
+          )}
 
           {/* Wadah Text */}
           <div className="p-6 flex flex-col justify-center">
