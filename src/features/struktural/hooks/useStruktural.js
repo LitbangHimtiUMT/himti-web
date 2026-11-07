@@ -31,7 +31,7 @@ export const useStruktural = () => {
           },
         }));
         setAllMembers(formattedData);
-      } catch (err) {
+      } catch {
         setError("Gagal memuat data struktural.");
       } finally {
         setLoading(false);

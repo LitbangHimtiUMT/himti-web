@@ -7,7 +7,6 @@ import { CalendarDays, Clock, MapPin } from "lucide-react";
 export const TimelineItem = ({ item }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
-  const eventDate = new Date(item.startTime);
 
   const itemVariants = {
     hidden: { opacity: 0, y: 50 },

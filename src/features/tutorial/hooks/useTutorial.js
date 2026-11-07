@@ -14,7 +14,7 @@ export const useTutorial = () => {
         image: `https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg`,
       }));
       setTutorials(formattedTutorials);
-    } catch (err) {
+    } catch {
       setError('Gagal memuat data tutorial.');
     } finally {
 

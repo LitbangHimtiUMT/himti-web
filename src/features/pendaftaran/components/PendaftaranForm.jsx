@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '../../../components/ui/Button';
 import { 
   X, AlertTriangle, LoaderCircle, UploadCloud, 

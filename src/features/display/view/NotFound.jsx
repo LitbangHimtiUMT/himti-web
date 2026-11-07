@@ -1,4 +1,3 @@
-import React from "react";
 import { StatusDisplay } from "../../../components/StatusNotFound";
 import notFoundAnimation from "../../../core/assets/animation/not-found.json";
 

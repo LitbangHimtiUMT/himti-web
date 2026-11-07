@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTutorial } from '../../../tutorial/hooks/useTutorial';
 import { Poppins } from '../../../../components/ui/Text';
 import { Button } from '../../../../components/ui/Button';

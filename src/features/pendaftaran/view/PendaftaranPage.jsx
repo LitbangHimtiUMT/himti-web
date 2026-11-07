@@ -1,4 +1,3 @@
-import React from "react";
 import { usePendaftaran } from "../hooks/usePendaftaran";
 import ErrorStatus from "../../../components/ErrorStatus";
 import PendaftaranSection from "../components/PendaftaranSection";

@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 import { Poppins } from "../../../../components/ui/Text";
 import { useStruktural } from "../../../struktural/hooks/useStruktural";
 import LoadingStatus from "../../../../components/LoadingStatus";

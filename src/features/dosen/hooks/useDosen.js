@@ -33,7 +33,7 @@ export const useDosen = () => {
       });
 
       setDosen(formattedData);
-    } catch (err) {
+    } catch {
       setError("Gagal memuat data dosen.");
     } finally {
       setLoading(false);
