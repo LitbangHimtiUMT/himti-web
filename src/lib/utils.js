@@ -15,3 +15,18 @@ export function resolveImageUrl(value, fallback = null) {
   if (value.startsWith("/")) return `${base}${value}`;
   return `${base}/${value}`;
 }
+
+export function formatDateLong(value) {
+  if (!value) return "";
+  return new Date(value).toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+}
+
+export function formatDateShort(value) {
+  if (!value) return "";
+  return new Date(value).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+}
+
+export function formatTimeWib(value) {
+  if (!value) return "";
+  return new Date(value).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+}

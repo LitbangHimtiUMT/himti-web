@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { Poppins } from "../../../components/ui/Text";
 import { TimelineItem } from "../../../components/Timeline";
-import { resolveImageUrl } from "../../../lib/utils";
+import { resolveImageUrl, formatDateLong, formatTimeWib } from "../../../lib/utils";
 import { motion } from "framer-motion";
 
 // Helper function untuk mengubah data API menjadi format yang dibutuhkan TimelineItem
@@ -16,8 +16,8 @@ const descriptionText = event.description
   return {
     id: event.id,
     title: event.name,
-    date: startTime.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
-    time: startTime.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB',
+    date: formatDateLong(startTime),
+    time: formatTimeWib(startTime),
     location: "Informasi Lokasi Menyusul", 
     description: descriptionText,
     tags: [

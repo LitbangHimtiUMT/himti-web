@@ -4,13 +4,7 @@ import { Poppins } from '../../../../components/ui/Text';
 import { Button } from '../../../../components/ui/Button';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar } from 'lucide-react';
-import { resolveImageUrl } from '../../../../lib/utils';
-
-const formatDate = (isoString) => {
-  if (!isoString) return '';
-  const date = new Date(isoString);
-  return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-};
+import { resolveImageUrl, formatDateShort } from '../../../../lib/utils';
 
 const LatestAgendaSection = () => {
   const { loading, upcomingEvents } = useAgenda();
@@ -68,7 +62,7 @@ const LatestAgendaSection = () => {
               <div className="relative h-full flex flex-col justify-end p-6 text-white">
                 <div className="flex items-center gap-2 text-sm bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full w-fit">
                   <Calendar size={14} />
-                  <span>{formatDate(spotlightEvent.startTime)}</span>
+                  <span>{formatDateShort(spotlightEvent.startTime)}</span>
                 </div>
                 <h3 className="mt-4 text-2xl font-bold">{spotlightEvent.name}</h3>
                 <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2">
@@ -93,7 +87,7 @@ const LatestAgendaSection = () => {
                 <div className="flex-grow">
                   <div className="flex items-center gap-2 text-sm text-gray-500">
                     <Calendar size={14} />
-                    <span>{formatDate(event.startTime)}</span>
+                    <span>{formatDateShort(event.startTime)}</span>
                   </div>
                   <h4 className="mt-2 text-lg font-bold text-gray-900">{event.name}</h4>
                 </div>

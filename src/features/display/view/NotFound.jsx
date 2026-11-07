@@ -1,4 +1,4 @@
-import { StatusDisplay } from "../../../components/StatusNotFound";
+import { StatusDisplay } from "../../../components/StatusDisplay";
 import notFoundAnimation from "../../../core/assets/animation/not-found.json";
 
 export default function NotFound() {

@@ -3,7 +3,7 @@ import { getPrestasi } from '../../api/prestasiService';
 import { ParallaxScroll } from "./ParallaxScroll";
 import { Poppins } from "../../../../components/ui/Text";
 import Shimmer from '../../../../components/Shimmer';
-import { StatusError } from '../../../../components/StatusDisplay';
+import { StatusError } from '../../../../components/StatusError';
 
 export default function PrestasiSection() {
   const [prestasiItems, setPrestasiItems] = useState([]);
