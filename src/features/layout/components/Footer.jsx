@@ -1,15 +1,48 @@
 import { Poppins } from "../../../components/ui/Text";
-import { Mail, Instagram, YoutubeIcon, LucideLinkedin } from "lucide-react";
+import {
+  Globe,
+  Instagram,
+  LucideLinkedin,
+  Mail,
+  MessageSquare,
+  YoutubeIcon,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import logoHimti from "../../../core/assets/images/himti-logo.png";
 import buttonPlaystore from "../../../core/assets/images/button-playstore.png";
 import buttonAppstore from "../../../core/assets/images/button-appstore.png";
+import { useContactInfo } from "../../contact/useContactInfo";
+import { formatContactTitle } from "../../contact/contactHelpers";
+
+const ICON_CONFIG = {
+  email: { icon: Mail, hoverClass: "hover:text-blue-300" },
+  gmail: { icon: Mail, hoverClass: "hover:text-blue-300" },
+  whatsapp: { icon: MessageSquare, hoverClass: "hover:text-emerald-300" },
+  wa: { icon: MessageSquare, hoverClass: "hover:text-emerald-300" },
+  instagram: { icon: Instagram, hoverClass: "hover:text-pink-300" },
+  youtube: { icon: YoutubeIcon, hoverClass: "hover:text-red-300" },
+  linkedin: { icon: LucideLinkedin, hoverClass: "hover:text-sky-300" },
+};
+
+const APP_STORE_KEYS = new Set(["google_play", "playstore", "app_store", "appstore"]);
 
 export default function ModernFooter() {
-  // Url HIMTI Apps
-  const APP_STORE_URL = "https://apps.apple.com/us/app/example/id1234567890";
-  const GOOGLE_PLAY_URL =
-    "https://play.google.com/store/apps/details?id=or.id.himtiumt.himtiapp";
+  const { items, loading } = useContactInfo();
+
+  const socialAndContactLinks = items.filter(
+    (item) =>
+      !APP_STORE_KEYS.has(item.key) &&
+      item.group !== "app_store" &&
+      (item.group === "social_media" || item.group === "contact" || ICON_CONFIG[item.key])
+  );
+
+  const googlePlayItem = items.find(
+    (item) => item.key === "google_play" || item.key === "playstore"
+  );
+  const appStoreItem = items.find(
+    (item) => item.key === "app_store" || item.key === "appstore"
+  );
+  const hasAppLinks = Boolean(googlePlayItem || appStoreItem);
 
   return (
     <footer className="bg-gradient-to-r from-[#4C76A3] to-[#203D5D] shadow-[#466c8e] text-gray-800">
@@ -25,43 +58,38 @@ export default function ModernFooter() {
             <Poppins className="text-gray-100 text-sm leading-relaxed">
               Berkolaborasi, berbagi ilmu, dan mengembangkan potensi teknologi.
             </Poppins>
-            <div className="flex space-x-4 pt-2">
-              <a
-                href="mailto:himti.umt11@gmail.com"
-                aria-label="gmail"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-100 hover:text-blue-600 transition-colors"
-              >
-                <Mail size={22} />
-              </a>
-              <a
-                href="https://instagram.com/himtiumt/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="text-gray-100 hover:text-pink-500 transition-colors"
-              >
-                <Instagram size={22} />
-              </a>
-              <a
-                href="https://youtube.com/himtiumt"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="text-gray-100 hover:text-red-600 transition-colors"
-              >
-                <YoutubeIcon size={22} />
-              </a>
-              <a
-                href="https://linkedin.com/company/himtiumt"
-                aria-label="LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-100 hover:text-blue-700 transition-colors"
-              >
-                <LucideLinkedin size={22} />
-              </a>
+            <div className="flex flex-wrap gap-2 pt-2 min-h-11">
+              {loading ? (
+                Array.from({ length: 4 }).map((_, idx) => (
+                  <span
+                    key={`footer-social-skeleton-${idx}`}
+                    aria-hidden="true"
+                    className="h-11 w-11 rounded-full bg-white/15 animate-pulse"
+                  />
+                ))
+              ) : (
+                socialAndContactLinks.map((item) => {
+                  const cfg = ICON_CONFIG[item.key] || {
+                    icon: Globe,
+                    hoverClass: "hover:text-yellow-300",
+                  };
+                  const Icon = cfg.icon;
+                  const label = formatContactTitle(item.key);
+                  return (
+                    <a
+                      key={item.id || item.key}
+                      href={item.href}
+                      aria-label={label}
+                      title={label}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-gray-100 transition-colors cursor-pointer hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300 ${cfg.hoverClass}`}
+                    >
+                      <Icon size={22} aria-hidden="true" />
+                    </a>
+                  );
+                })
+              )}
             </div>
           </div>
 
@@ -143,37 +171,43 @@ export default function ModernFooter() {
             </nav>
           </div>
           
-          <div className="md:col-span-2">
-            <Poppins className="font-semibold text-white tracking-wider">
-              Download App
-            </Poppins>
-            <div className="mt-4 flex flex-col items-start gap-2">
-              <a
-                href={GOOGLE_PLAY_URL}
-                className="transition-transform hover:scale-105 flex items-center justify-center"
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={buttonPlaystore}
-                  alt="Get it on Google Play"
-                  className="h-14"
-                />
-              </a>
-              <a
-                href={APP_STORE_URL}
-                className="transition-transform hover:scale-105 flex items-center justify-center"
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={buttonAppstore}
-                  alt="Download on the App Store"
-                  className="h-14"
-                />
-              </a>
+          {hasAppLinks && (
+            <div className="md:col-span-2">
+              <Poppins className="font-semibold text-white tracking-wider">
+                Download App
+              </Poppins>
+              <div className="mt-4 flex flex-col items-start gap-2">
+                {googlePlayItem && (
+                  <a
+                    href={googlePlayItem.href}
+                    className="transition-transform hover:scale-105 flex items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      src={buttonPlaystore}
+                      alt="Get it on Google Play"
+                      className="h-14"
+                    />
+                  </a>
+                )}
+                {appStoreItem && (
+                  <a
+                    href={appStoreItem.href}
+                    className="transition-transform hover:scale-105 flex items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      src={buttonAppstore}
+                      alt="Download on the App Store"
+                      className="h-14"
+                    />
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Bagian Copyright yang Direvisi */}
