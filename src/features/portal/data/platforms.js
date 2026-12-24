@@ -4,15 +4,14 @@
 // materi, atau data voting. Data tetap tinggal di masing-masing platform.
 //
 // Status tautan:
-// - cms.himtiumt.org, lms.himtiumt.org, election.himtiumt.org SUDAH AKTIF
+// - lms.himtiumt.org, election.himtiumt.org SUDAH AKTIF
 //   (dikonfirmasi Wisnu 2026-10-26; dicek juga dari container: HTTP 200
-//   dengan title "HIMTI CMS", "HIMTI LMS", dan
+//   dengan title "HIMTI LMS" dan
 //   "HIMTI Election — E-Voting HIMTI UMT").
 // - danus.himtiumt.org LIVE PROD 2026-10-28 (main 75d5e90, database
 //   himti-danus). Catatan: datanya BELUM diupload karena belum
 //   disosialisasikan ke Departemen Danus, jadi katalognya masih kosong
-//   saat kartu ini diklik. Portal sendiri masih lokal/belum merge,
-//   jadi perubahan copy di sini belum tayang ke produksi.
+//   saat kartu ini diklik.
 
 export const platforms = [
   {
@@ -49,18 +48,4 @@ export const platforms = [
     accessNote: "Hanya bisa masuk kalau sudah di-invite admin.",
     featured: false,
   },
-  {
-    id: "cms",
-    name: "Content Management System",
-    shortName: "CMS",
-    url: "https://cms.himtiumt.org/",
-    audience: "Pengurus",
-    badgeVariant: "default",
-    description: "Kelola konten dan data organisasi HIMTI.",
-    accessNote: "Khusus pengurus, login dengan akun pengurus.",
-    featured: false,
-  },
 ];
-
-export const mainPlatforms = platforms.filter((item) => item.id !== "cms");
-export const internalPlatforms = platforms.filter((item) => item.id === "cms");
