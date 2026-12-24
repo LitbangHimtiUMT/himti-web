@@ -56,7 +56,7 @@ npm run lint     # eslint
 - `/dosen` dosen pembina dan pembimbing
 - `/pendaftaran` pendaftaran lomba dan kelas
 - `/sertifikat` validasi e-sertifikat ke API asli (status valid + PDF)
-- `/portal` penghubung ke situs HIMTI lain (CMS, LMS, dan sebagainya)
+- `/portal` penghubung ke situs HIMTI lain (Store, LMS, Election)
 
 ## Struktur
 

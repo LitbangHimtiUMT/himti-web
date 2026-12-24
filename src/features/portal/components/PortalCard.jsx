@@ -8,7 +8,6 @@ const icons = {
   danus: Store,
   lms: GraduationCap,
   election: Vote,
-  cms: LayoutDashboard,
 };
 
 // Kartu portal dibuat seragam: semua kartu di satu baris punya tinggi yang
